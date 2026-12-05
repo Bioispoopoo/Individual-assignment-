@@ -22,5 +22,35 @@ I also compute the **implied age**: the age at which the tool's fair value equal
 **Limits known in advance:** asking prices are not sale prices; the age ranges are wide, so this is a weak test that can
 only catch large errors; 11 listings, mostly mid-tier city bikes in one week.
 
-## Results
-_Written after computing._
+## Results (computed after the design commit `aa90bdd`)
+**Round-03 parameters: 7 of 11 consistent, so the criterion (≥ 8) is NOT met.** The misses go both ways:
+
+| # | Listing | Asking | Tool band | Points to |
+|---|---|---|---|---|
+| 1 | Giant Alight 2, brand new | €899 | €506–805 | mid city new price (€700) too low |
+| 5 | Koga Miyata vintage road | €125 | €172–233 | 15% depreciation floor too high |
+| 9 | Giant 7-speed, as good as new | €65 | €80–523 | 15% floor too high |
+| 11 | VanMoof Smartbike | €850 | €166–310 | no brand-level value retention (cult/premium brands) |
+
+**Change (fitted on listings 1–6 only, as pre-registered):** mid city new price 700 → **850** (≥ 782 needed for #1; one listing,
+so thin evidence); depreciation floor 15% → **10%** (≤ ~11% needed for #5).
+
+| Parameters | Calibration (1–6) | Held-out test (7–12) |
+|---|---|---|
+| round 03 | 3/5 | 4/6 |
+| round 05 | 5/5 | **4/6 (no improvement)** |
+
+- #9 still misses, by €0.02 (band now starts at €65.02). I did not tune further, because that would be fitting on the test set.
+- #11 VanMoof still misses by about €540.
+- The 9/11 total after the change includes the fitted half, so **I do not count it as a pass**.
+
+**Decision:** keep the change, because both halves point the same direction (new mid-range bikes cost more; old bikes can be
+worth under 15% of new), but report it as **not validated**. The 4 unit checks still match their expected values
+(ordinary check expectation updated: fair ≈ 470 instead of 387).
+
+## What this means for the buyer and the venture
+- Verdicts are unreliable for **cult/premium brands** (VanMoof) and **very old bikes**.
+- **Most real listings do not state the bike's age**, the tool's most important input. The assistant must ask the seller for the
+  year, or the tool needs an age-free method (e.g. comparable listings of the same model). This is the most important limit found so far.
+- Q6 runs are replays recorded with the round-03 parameters (noted in the notebook).
+
