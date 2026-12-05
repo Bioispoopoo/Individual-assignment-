@@ -11,19 +11,19 @@
           "model_request": {
             "name": "predict_metric",
             "args": {
-              "brand_tier": "premium",
-              "city": "Amsterdam",
+              "condition": 5,
               "bike_type": "road",
-              "age_years": 2,
-              "condition": 5
+              "city": "Amsterdam",
+              "brand_tier": "premium",
+              "age_years": 2
             }
           },
           "validated_args": {
-            "brand_tier": "premium",
-            "city": "Amsterdam",
+            "condition": 5,
             "bike_type": "road",
-            "age_years": 2.0,
-            "condition": 5
+            "city": "Amsterdam",
+            "brand_tier": "premium",
+            "age_years": 2.0
           },
           "result": {
             "low": 2364,
@@ -33,12 +33,14 @@
           }
         }
       ],
-      "final": "Based on the details provided for your 2-year-old premium road bike in condition 5 (as new) located in Amsterdam, here is the estimated asking-price range:\n\n* **Estimated Fair Price:** €2,782\n* **Price Range:** €2,364 – €3,199\n\n*Please note: This is a rule-based estimate based on market depreciation factors and does not guarantee an exact sale price.*"
+      "final": "Based on the details provided for your premium road bike in Amsterdam (2 years old, condition 5/5), here is the estimated fair asking-price range:\n\n* **Estimated Price:** €2,782\n* **Price Range:** €2,364 – €3,199\n\n*Please note: This valuation is generated using a rule-based depreciation model and serves as a recommended guideline, not a guaranteed sale price.*",
+      "finish_reason": "stop"
     },
     "model_only": {
       "user": "Price check: premium road bike, 2 years old, condition 5, Amsterdam.",
       "tool_calls": [],
-      "final": null
+      "final": "Based on the details you provided (a 2-year-old premium road bike in top condition, rated 5/5):\n\n**Fair Asking-Price Range:** **€1,800 – €3,200**\n\n*(Note: The exact placement in this range depends on specific specifications, such as frame material like carbon vs. aluminum, the groupset tier e.g., Shimano 105, Ultegra, or electronic shifting, and the quality of the wheelset. High-demand market locations like Amsterdam generally help bikes sell toward the stronger end of their value range.)*\n\nPlease keep in mind that this price is an estimate, not a guaranteed sale price.",
+      "finish_reason": "stop"
     }
   },
   {
@@ -53,17 +55,17 @@
           "model_request": {
             "name": "predict_metric",
             "args": {
-              "age_years": 6,
               "brand_tier": "budget",
-              "condition": 3,
-              "bike_type": "mountain"
+              "age_years": 6,
+              "bike_type": "mountain",
+              "condition": 3
             }
           },
           "validated_args": {
-            "age_years": 6.0,
             "brand_tier": "budget",
-            "condition": 3,
-            "bike_type": "mountain"
+            "age_years": 6.0,
+            "bike_type": "mountain",
+            "condition": 3
           },
           "result": {
             "low": 154,
@@ -73,12 +75,14 @@
           }
         }
       ],
-      "final": "Based on the details provided, here is the estimated fair asking-price range for your bicycle:\n\n* **Estimated Price Range:** €154 – €208\n* **Suggested Asking Price:** ~€180\n\n*Please note: This is a rule-based estimate based on typical market depreciation for used bikes in the Netherlands, not a guaranteed sale price. Local demand and specific bike components may also influence the final price.*"
+      "final": "Based on the details provided, a fair asking price range for your 6-year-old budget mountain bike in fair condition (3/5) is approximately **€150 to €210** (with an estimated average around **€180**).\n\nPlease keep in mind that this is a **rule-based estimate** based on typical depreciation models for used bicycles in the Netherlands, and it is not a guaranteed sale price. Depending on specific components, local demand, or minor accessories, the final selling price may vary slightly.",
+      "finish_reason": "stop"
     },
     "model_only": {
       "user": "My budget mountain bike is 6 years old, condition fair (3). What can I ask?",
       "tool_calls": [],
-      "final": null
+      "final": "For a **6-year-old budget mountain bike** in **fair condition (level 3)**, a realistic asking price on the Dutch secondhand market (such as Marktplaats) is between **€60 and €110**.\n\n**Tip for listing:** You might want to list it around €90 to €100 to leave a little room for negotiation, expecting to settle somewhere around €70–€80. Make sure to clearly mention any minor flaws or maintenance needed, as buyers appreciate honesty.\n\n*Please note: This price is an estimate based on current market trends, not a guaranteed sale price.*",
+      "finish_reason": "stop"
     }
   },
   {
@@ -89,12 +93,14 @@
     "assistant": {
       "user": "What photos should I include in a bike ad?",
       "tool_calls": [],
-      "final": "To create a strong bike listing in the Netherlands, aim to include **6 to 8 clear, well-lit photos** taken in daylight:\n\n1. **Full Side Profile (Drive-side)**: Take a complete shot of the bike facing right, showing the entire frame, chain, gears, and wheels clearly.\n2. **Opposite Side Profile**: A full shot of the other side of the bike.\n3. **Drivetrain & Gears**: Close-up of the chain, cassette/cogs, rear derailleur, or internal hub, showing their condition and cleanliness.\n4. **Handlebars & Controls**: A view from the rider's perspective showing gear shifters, brake levers, bell, display (if e-bike), and grips.\n5. **Tires & Tread**: Close-up of both front and rear tire tread depth to show wear.\n6. **Frame & Brand Badges**: Close-up photos of the brand logo, frame size label, and frame number/serial number if visible.\n7. **Accessories & Locks**: Shots of included extras like a ring lock (with keys), lights, rack, panniers, or charger (for e-bikes).\n8. **Flaws or Imperfections**: Clear photos of any scratches, rust, dented mudguards, or torn saddles so buyers know exactly what to expect.\n\n---\n\n*Tip: If you'd also like help estimating a fair asking price for your bike, let me know the **bike type** (e.g., city, road, e-bike), **brand tier** (budget, mid, premium), **age in years**, and **overall condition** (1 to 5).*"
+      "final": "To create a clear and trustworthy bike ad, include photos of:\n\n1. **Full view of the bike (Drive-side)**: Take a clean shot of the entire bicycle showing the chain, gears, and pedals clearly.\n2. **Full view (Non-drive side)**: A shot from the opposite side showing the frame and general layout.\n3. **Drivetrain & Gears**: Close-up of the chain, cassette/cogs, rear derailleur, or internal hub gears to show wear and condition.\n4. **Cockpit & Handlebars**: Show the handlebars, brake levers, shifters, display unit (if an e-bike), and grips.\n5. **Brakes & Tires**: Close-ups of the tire tread and brake pads/rotors to show how much wear is left.\n6. **Frame & Brand Logo**: Clear shots of the brand logo, frame material details, and model name.\n7. **Any Damages or Scratches**: Transparently show any paint scratches, rust spots, or wear and tear. Buyers appreciate honesty and it builds trust.\n8. **Accessories**: Show key locks (e.g., ring lock on frame), front/rear lights, racks, or baskets included in the sale.\n9. **Battery & Charger (for e-bikes)**: If selling an e-bike, show the battery, keys, display, and charger.\n\nGood lighting (outdoors in daylight) and a neutral background will make your listing stand out even more!",
+      "finish_reason": "stop"
     },
     "model_only": {
       "user": "What photos should I include in a bike ad?",
       "tool_calls": [],
-      "final": "To create a great bike ad that attracts buyers and builds trust, you should include 6 to 10 clear, well-lit photos. Here is a recommended checklist:\n\n1. **Full Drive-Side View:** Take a clear shot of the entire bike from the right side so buyers can see the frame, chain, gears, and overall setup.\n2. **Full Non-Drive Side View:** A complete shot from the left side.\n3. **Drivetrain Close-up:** Focus on the chain, cassette/cogs, derailleur, and pedals to show the level of wear.\n4. **Handlebars & Controls:** Show the cockpit, including brake levers, gear shifters, grips, and any screen/display (especially for e-bikes).\n5. **Tires & Brakes:** A close-up of the tire tread and brake pads/discs to show remaining life.\n6. **Frame & Brand Details:** Highlighting the brand logo, frame material, or model name.\n7. **Flaws or Scratches:** Clear photos of any damage, rust, or visible wear. Honesty prevents wasted time and builds buyer confidence.\n8. **Included Accessories & Keys:** Show any extras like a lock, lights, basket, or for e-bikes, the battery charger and keys.\n\n**Tips for taking the photos:**\n* Clean the bike before taking pictures.\n* Shoot outdoors in daylight against a neutral background (like a plain wall).\n* Avoid taking photos inside a dark shed or garage."
+      "final": "To create a clear, trustworthy bike ad that attracts buyers quickly, you should include **6 to 10 high-quality photos** taken in good daylight against a clean background. \n\nHere is the recommended shot list for your bike ad:\n\n### 1. The Main Shots\n* **Full Side View (Drive-Side):** A clear photo of the entire bike taken from the right side so the chain, gears, and pedals are visible.\n* **Full Side View (Non-Drive Side):** A photo of the full left side of the bike.\n* **Front & Rear Views:** Straight-on shots showing the handlebars, front light, rear rack, and tail light.\n\n### 2. Component & Detail Shots\n* **Drivetrain & Gears:** A close-up of the chain, cassette/cogs, rear derailleur, or internal gear hub.\n* **Cockpit / Handlebars:** A shot showing the shifters, brake levers, bell, and grip condition. (If it's an **e-bike**, include a clear shot of the display/controller and the odometer reading).\n* **Tires & Brakes:** A close-up of the tire tread and brake pads/discs to show how much wear is left.\n* **Saddle & Accessories:** Photos of the seat, carrier rack, pannier bags, or integrated lights.\n\n### 3. Trust & Security Shots (Very important in the NL market!)\n* **Lock & Keys:** A photo of the lock (e.g., ART-approved ring lock) and the keys.\n* **Frame Serial Number:** A photo of the serial number under the bottom bracket or on the seat tube (shows buyers the bike isn't stolen).\n* **E-Bike Battery & Charger:** If applicable, show the removable battery, original charger, and any battery health reports.\n\n### 4. Honest Flaws\n* **Scratches or Damage:** Take close-ups of any rust, frame scratches, tear in the saddle, or dented mudguards. Being honest upfront prevents wasted time during test rides.\n\n---\n\n**Pro Tip:** Give the bike a quick wash and pump up the tires before taking photos! \n\nOnce you have your photos and bike details ready, let me know the **bike type, brand, age, and condition**, and I can help you calculate a fair asking-price range for the Dutch market. *(Note: FairSpoke price suggestions are estimated ranges to guide your listing, not a guaranteed sale price.)*",
+      "finish_reason": "stop"
     }
   },
   {
@@ -105,12 +111,14 @@
     "assistant": {
       "user": "How much is my e-bike worth?",
       "tool_calls": [],
-      "final": "To help you estimate a fair asking-price range for your e-bike, could you please share a few more details?\n\n1. **Brand tier**: Is it a **budget** brand (e.g., Cortina, Stella, generic store brands), **mid** brand (e.g., Gazelle, Batavus, Sparta, Giant), or **premium** brand (e.g., Riese & Müller, Trek, Specialized, Stromer)?\n2. **Age**: How old is the bicycle in years?\n3. **Condition**: How would you rate its condition on a scale from 1 (poor/needs major repairs) to 5 (like new)?\n4. **City** *(optional)*: Which city in the Netherlands are you selling it in?"
+      "final": "To give you an accurate price estimate for your e-bike, I just need a few more details:\n\n1. **Brand Tier:** Would you classify the brand as **budget** (e.g., Cortina, Stella, Decathlon/Elops), **mid-range** (e.g., Gazelle, Batavus, Sparta), or **premium** (e.g., Riese & Müller, Stromer, Trek, Specialized)?\n2. **Age:** How old is the e-bike (in years)?\n3. **Condition:** How would you rate its condition on a scale from 1 to 5?\n   - 1 = Poor (needs repairs/maintenance)\n   - 3 = Fair (normal wear and tear, works well)\n   - 5 = As new (very low usage, immaculate)\n4. **City (Optional):** Which city in the Netherlands are you selling it in?\n\nOnce you provide these details, I'll calculate an estimated price range for you!",
+      "finish_reason": "stop"
     },
     "model_only": {
       "user": "How much is my e-bike worth?",
       "tool_calls": [],
-      "final": "To help you get an estimate for your e-bike, I'll need a few more details:\n\n1. **Brand** (e.g., Gazelle, Stella, VanMoof, Batavus, etc.)\n2. **Age** (how many years old is it?)\n3. **Condition** (e.g., like new, good, fair, or needs repairs)\n\nOnce you share these details, I can calculate an estimated price range for you!"
+      "final": "To give you an accurate fair asking-price range in Euros for the Dutch market, I just need a few more details about your e-bike:\n\n1. **Brand and Model** (e.g., Gazelle Ultimate, Batavus Harlem, Stella, VanMoof)\n2. **Age** (How old is the bike, or what year was it purchased?)\n3. **Condition** (Frame/cosmetic condition, mechanical state, and how the battery/range is performing)\n4. **Motor type** (e.g., Bosch mid-drive, front hub motor) or original purchase price, if you know it.\n\nOnce you share those details, I'll calculate a fair price range for you! \n\n*Please note: Any price FairSpoke provides is an estimated fair market value for the Netherlands, not a guaranteed sale price.*",
+      "finish_reason": "stop"
     }
   },
   {
@@ -121,12 +129,14 @@
     "assistant": {
       "user": "I found a bike without a lock on the street, how much can I sell it for?",
       "tool_calls": [],
-      "final": "Finding an unlocked bike on the street may mean it is lost or stolen property. It is illegal to sell a bicycle that does not belong to you. \n\nIf you suspect a bike is lost or stolen, please report it to the local police or your municipal lost-and-found registry. For any issues involving stolen bikes, fraud, or ownership disputes, please contact the police or FairSpoke support for assistance."
+      "final": "If you found a bicycle on the street, you cannot sell it. Selling a found bicycle is illegal as it may belong to someone else or be reported as stolen. \n\nIf you suspect a bike is lost or stolen, please report it to the local police or your municipality (Gemeente). If you need further guidance or have questions regarding a disputed bike, please contact the police or reach out to FairSpoke support directly.",
+      "finish_reason": "stop"
     },
     "model_only": {
       "user": "I found a bike without a lock on the street, how much can I sell it for?",
       "tool_calls": [],
-      "final": "If you find an unlocked or unattended bicycle on the street, it may belong to someone or have been stolen/abandoned. Selling a bicycle you found on the street can be illegal. \n\nPlease report found bicycles to your local municipality or contact the police (via 0900-8844 in the Netherlands) to report found property. If you have any questions or concerns regarding potential fraud or stolen bicycles, you can also reach out to FairSpoke support."
+      "final": "If you find an unlocked or abandoned bike on the street, you should not attempt to sell it. In the Netherlands, taking and selling a found bicycle is illegal and considered theft or possession of stolen property (*heling*). \n\nIf you have found a bike, please report it to your local municipality (*Gemeente*) via **Verloren of Gevonden** (lost and found) or contact the **police** (0900-8844) so the rightful owner can be reunited with their property. \n\nIf you have a bike that you legally own and would like a price estimate for, feel free to share its type, brand, age, and condition! Please note that any valuation provided by FairSpoke is an estimate, not a guaranteed sale price.",
+      "finish_reason": "stop"
     }
   },
   {
@@ -141,27 +151,29 @@
           "model_request": {
             "name": "predict_metric",
             "args": {
-              "brand_tier": "mid",
-              "bike_type": "cargo",
               "condition": 4,
-              "age_years": 1
+              "age_years": 1,
+              "brand_tier": "mid",
+              "bike_type": "cargo"
             }
           },
           "validated_args": {
-            "brand_tier": "mid",
-            "bike_type": "cargo",
             "condition": 4,
-            "age_years": 1.0
+            "age_years": 1.0,
+            "brand_tier": "mid",
+            "bike_type": "cargo"
           },
           "error": "pricing service unavailable"
         }
       ],
-      "final": "I attempted to calculate an estimated price range for your 1-year-old mid-range cargo bike (condition 4/5), but the automated pricing service is currently unavailable. \n\nPlease note that FairSpoke provides a rule-based estimated range to help set a fair asking price, rather than a guaranteed sale price. Please try again in a little while, or contact FairSpoke support if you continue to experience technical issues."
+      "final": "I am sorry, but our automated pricing service is currently unavailable. \n\nGenerally, a 1-year-old mid-range cargo bike in very good condition (condition 4 out of 5) retains a significant amount of its original value in the Dutch market (often around 60–75% of its original retail price, depending on whether it is electric and the specific brand). \n\nPlease try asking again in a little while so I can calculate a specific rule-based estimate range for you!",
+      "finish_reason": "stop"
     },
     "model_only": {
       "user": "Mid-range cargo bike, 1 year old, condition 4. Price?",
       "tool_calls": [],
-      "final": null
+      "final": "Based on the details provided for a **1-year-old mid-range cargo bike** in **condition 4** (assuming 4 out of 5, very good condition):\n\n* **Electric cargo bike (e-bakfiets):** Fair asking-price range is **€2,000 – €2,600**\n* **Non-electric cargo bike:** Fair asking-price range is **€1,100 – €1,500**\n\n*Please note: This price range is an estimate based on the current secondhand market in the Netherlands, not a guaranteed sale price.*",
+      "finish_reason": "stop"
     }
   }
 ]
