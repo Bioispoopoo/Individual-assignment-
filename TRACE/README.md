@@ -7,3 +7,4 @@ Each record: what I asked the AI for, what changed, and what my check showed.
 | 00 | [00_baseline.md](00_baseline.md) | First one-run answer by the coding agent to the whole brief (baseline) |
 | 01 | [01_make_it_run.md](01_make_it_run.md) | Baseline failed at its first API call; switched endpoint and model, first real run, problems found |
 | 02 | [02_fix_model_only_comparison.md](02_fix_model_only_comparison.md) | Fix empty model-only answers in Q6: check passed; found tool vs model price disagreement and an unsupported figure after tool failure |
+| 03 | [03_pivot_to_buyer.md](03_pivot_to_buyer.md) | Pivot to buyer deal-checking assistant (SpokeScout); offline tool checks passed; API run pending |
