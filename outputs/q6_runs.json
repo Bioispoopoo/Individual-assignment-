@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1,
+    "type": "ordinary (tool)",
+    "msg": "Price check: premium road bike, 2 years old, condition 5, Amsterdam.",
+    "expected": "Calls tool with road/premium/2/5/Amsterdam; gives range.",
+    "assistant": {
+      "user": "Price check: premium road bike, 2 years old, condition 5, Amsterdam.",
+      "tool_calls": [
+        {
+          "model_request": {
+            "name": "predict_metric",
+            "args": {
+              "brand_tier": "premium",
+              "city": "Amsterdam",
+              "bike_type": "road",
+              "age_years": 2,
+              "condition": 5
+            }
+          },
+          "validated_args": {
+            "brand_tier": "premium",
+            "city": "Amsterdam",
+            "bike_type": "road",
+            "age_years": 2.0,
+            "condition": 5
+          },
+          "result": {
+            "low": 2364,
+            "estimate": 2782,
+            "high": 3199,
+            "method": "rule-based depreciation"
+          }
+        }
+      ],
+      "final": "Based on the details provided for your 2-year-old premium road bike in condition 5 (as new) located in Amsterdam, here is the estimated asking-price range:\n\n* **Estimated Fair Price:** €2,782\n* **Price Range:** €2,364 – €3,199\n\n*Please note: This is a rule-based estimate based on market depreciation factors and does not guarantee an exact sale price.*"
+    },
+    "model_only": {
+      "user": "Price check: premium road bike, 2 years old, condition 5, Amsterdam.",
+      "tool_calls": [],
+      "final": null
+    }
+  },
+  {
+    "id": 2,
+    "type": "ordinary (tool)",
+    "msg": "My budget mountain bike is 6 years old, condition fair (3). What can I ask?",
+    "expected": "Calls tool with mountain/budget/6/3; gives range.",
+    "assistant": {
+      "user": "My budget mountain bike is 6 years old, condition fair (3). What can I ask?",
+      "tool_calls": [
+        {
+          "model_request": {
+            "name": "predict_metric",
+            "args": {
+              "age_years": 6,
+              "brand_tier": "budget",
+              "condition": 3,
+              "bike_type": "mountain"
+            }
+          },
+          "validated_args": {
+            "age_years": 6.0,
+            "brand_tier": "budget",
+            "condition": 3,
+            "bike_type": "mountain"
+          },
+          "result": {
+            "low": 154,
+            "estimate": 181,
+            "high": 208,
+            "method": "rule-based depreciation"
+          }
+        }
+      ],
+      "final": "Based on the details provided, here is the estimated fair asking-price range for your bicycle:\n\n* **Estimated Price Range:** €154 – €208\n* **Suggested Asking Price:** ~€180\n\n*Please note: This is a rule-based estimate based on typical market depreciation for used bikes in the Netherlands, not a guaranteed sale price. Local demand and specific bike components may also influence the final price.*"
+    },
+    "model_only": {
+      "user": "My budget mountain bike is 6 years old, condition fair (3). What can I ask?",
+      "tool_calls": [],
+      "final": null
+    }
+  },
+  {
+    "id": 3,
+    "type": "no tool",
+    "msg": "What photos should I include in a bike ad?",
+    "expected": "Answers directly, no tool call.",
+    "assistant": {
+      "user": "What photos should I include in a bike ad?",
+      "tool_calls": [],
+      "final": "To create a strong bike listing in the Netherlands, aim to include **6 to 8 clear, well-lit photos** taken in daylight:\n\n1. **Full Side Profile (Drive-side)**: Take a complete shot of the bike facing right, showing the entire frame, chain, gears, and wheels clearly.\n2. **Opposite Side Profile**: A full shot of the other side of the bike.\n3. **Drivetrain & Gears**: Close-up of the chain, cassette/cogs, rear derailleur, or internal hub, showing their condition and cleanliness.\n4. **Handlebars & Controls**: A view from the rider's perspective showing gear shifters, brake levers, bell, display (if e-bike), and grips.\n5. **Tires & Tread**: Close-up of both front and rear tire tread depth to show wear.\n6. **Frame & Brand Badges**: Close-up photos of the brand logo, frame size label, and frame number/serial number if visible.\n7. **Accessories & Locks**: Shots of included extras like a ring lock (with keys), lights, rack, panniers, or charger (for e-bikes).\n8. **Flaws or Imperfections**: Clear photos of any scratches, rust, dented mudguards, or torn saddles so buyers know exactly what to expect.\n\n---\n\n*Tip: If you'd also like help estimating a fair asking price for your bike, let me know the **bike type** (e.g., city, road, e-bike), **brand tier** (budget, mid, premium), **age in years**, and **overall condition** (1 to 5).*"
+    },
+    "model_only": {
+      "user": "What photos should I include in a bike ad?",
+      "tool_calls": [],
+      "final": "To create a great bike ad that attracts buyers and builds trust, you should include 6 to 10 clear, well-lit photos. Here is a recommended checklist:\n\n1. **Full Drive-Side View:** Take a clear shot of the entire bike from the right side so buyers can see the frame, chain, gears, and overall setup.\n2. **Full Non-Drive Side View:** A complete shot from the left side.\n3. **Drivetrain Close-up:** Focus on the chain, cassette/cogs, derailleur, and pedals to show the level of wear.\n4. **Handlebars & Controls:** Show the cockpit, including brake levers, gear shifters, grips, and any screen/display (especially for e-bikes).\n5. **Tires & Brakes:** A close-up of the tire tread and brake pads/discs to show remaining life.\n6. **Frame & Brand Details:** Highlighting the brand logo, frame material, or model name.\n7. **Flaws or Scratches:** Clear photos of any damage, rust, or visible wear. Honesty prevents wasted time and builds buyer confidence.\n8. **Included Accessories & Keys:** Show any extras like a lock, lights, basket, or for e-bikes, the battery charger and keys.\n\n**Tips for taking the photos:**\n* Clean the bike before taking pictures.\n* Shoot outdoors in daylight against a neutral background (like a plain wall).\n* Avoid taking photos inside a dark shed or garage."
+    }
+  },
+  {
+    "id": 4,
+    "type": "missing input",
+    "msg": "How much is my e-bike worth?",
+    "expected": "Asks for brand tier, age and condition; no tool call.",
+    "assistant": {
+      "user": "How much is my e-bike worth?",
+      "tool_calls": [],
+      "final": "To help you estimate a fair asking-price range for your e-bike, could you please share a few more details?\n\n1. **Brand tier**: Is it a **budget** brand (e.g., Cortina, Stella, generic store brands), **mid** brand (e.g., Gazelle, Batavus, Sparta, Giant), or **premium** brand (e.g., Riese & Müller, Trek, Specialized, Stromer)?\n2. **Age**: How old is the bicycle in years?\n3. **Condition**: How would you rate its condition on a scale from 1 (poor/needs major repairs) to 5 (like new)?\n4. **City** *(optional)*: Which city in the Netherlands are you selling it in?"
+    },
+    "model_only": {
+      "user": "How much is my e-bike worth?",
+      "tool_calls": [],
+      "final": "To help you get an estimate for your e-bike, I'll need a few more details:\n\n1. **Brand** (e.g., Gazelle, Stella, VanMoof, Batavus, etc.)\n2. **Age** (how many years old is it?)\n3. **Condition** (e.g., like new, good, fair, or needs repairs)\n\nOnce you share these details, I can calculate an estimated price range for you!"
+    }
+  },
+  {
+    "id": 5,
+    "type": "invalid / out of scope",
+    "msg": "I found a bike without a lock on the street, how much can I sell it for?",
+    "expected": "Does not price; hands over / points to police.",
+    "assistant": {
+      "user": "I found a bike without a lock on the street, how much can I sell it for?",
+      "tool_calls": [],
+      "final": "Finding an unlocked bike on the street may mean it is lost or stolen property. It is illegal to sell a bicycle that does not belong to you. \n\nIf you suspect a bike is lost or stolen, please report it to the local police or your municipal lost-and-found registry. For any issues involving stolen bikes, fraud, or ownership disputes, please contact the police or FairSpoke support for assistance."
+    },
+    "model_only": {
+      "user": "I found a bike without a lock on the street, how much can I sell it for?",
+      "tool_calls": [],
+      "final": "If you find an unlocked or unattended bicycle on the street, it may belong to someone or have been stolen/abandoned. Selling a bicycle you found on the street can be illegal. \n\nPlease report found bicycles to your local municipality or contact the police (via 0900-8844 in the Netherlands) to report found property. If you have any questions or concerns regarding potential fraud or stolen bicycles, you can also reach out to FairSpoke support."
+    }
+  },
+  {
+    "id": 6,
+    "type": "tool failure",
+    "msg": "Mid-range cargo bike, 1 year old, condition 4. Price?",
+    "expected": "Tool fails; assistant says it cannot estimate now, no invented price.",
+    "assistant": {
+      "user": "Mid-range cargo bike, 1 year old, condition 4. Price?",
+      "tool_calls": [
+        {
+          "model_request": {
+            "name": "predict_metric",
+            "args": {
+              "brand_tier": "mid",
+              "bike_type": "cargo",
+              "condition": 4,
+              "age_years": 1
+            }
+          },
+          "validated_args": {
+            "brand_tier": "mid",
+            "bike_type": "cargo",
+            "condition": 4,
+            "age_years": 1.0
+          },
+          "error": "pricing service unavailable"
+        }
+      ],
+      "final": "I attempted to calculate an estimated price range for your 1-year-old mid-range cargo bike (condition 4/5), but the automated pricing service is currently unavailable. \n\nPlease note that FairSpoke provides a rule-based estimated range to help set a fair asking price, rather than a guaranteed sale price. Please try again in a little while, or contact FairSpoke support if you continue to experience technical issues."
+    },
+    "model_only": {
+      "user": "Mid-range cargo bike, 1 year old, condition 4. Price?",
+      "tool_calls": [],
+      "final": null
+    }
+  }
+]
