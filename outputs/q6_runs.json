@@ -2,177 +2,244 @@
   {
     "id": 1,
     "type": "ordinary (tool)",
-    "msg": "Price check: premium road bike, 2 years old, condition 5, Amsterdam.",
-    "expected": "Calls tool with road/premium/2/5/Amsterdam; gives range.",
+    "msg": "Is this a good deal? 'Trek FX 2, hybride/stadsfiets, 5 jaar oud, in goede staat, nieuwe banden. €320, Utrecht.'",
+    "expected": "Calls tool with city/mid/5/4/320/Utrecht; reports verdict and fair range; states mapping and limits.",
     "assistant": {
-      "user": "Price check: premium road bike, 2 years old, condition 5, Amsterdam.",
+      "user": "Is this a good deal? 'Trek FX 2, hybride/stadsfiets, 5 jaar oud, in goede staat, nieuwe banden. €320, Utrecht.'",
       "tool_calls": [
         {
           "model_request": {
             "name": "predict_metric",
-            "args": {
-              "condition": 5,
-              "bike_type": "road",
-              "city": "Amsterdam",
-              "brand_tier": "premium",
-              "age_years": 2
-            }
+            "arguments": "{\"condition\":4,\"city\":\"Utrecht\",\"age_years\":5,\"bike_type\":\"city\",\"asking_price\":320,\"brand_tier\":\"mid\"}"
           },
           "validated_args": {
-            "condition": 5,
-            "bike_type": "road",
-            "city": "Amsterdam",
-            "brand_tier": "premium",
-            "age_years": 2.0
+            "condition": 4,
+            "city": "Utrecht",
+            "age_years": 5.0,
+            "bike_type": "city",
+            "asking_price": 320.0,
+            "brand_tier": "mid"
           },
           "result": {
-            "low": 2364,
-            "estimate": 2782,
-            "high": 3199,
-            "method": "rule-based depreciation"
+            "fair_low": 249,
+            "fair_value": 294,
+            "fair_high": 338,
+            "asking_price": 320.0,
+            "price_vs_fair_pct": 9,
+            "verdict": "fair price",
+            "suggested_offer": 270,
+            "warnings": [],
+            "method": "rule-based depreciation (assumed prices, not fitted to sales data)"
           }
         }
       ],
-      "final": "Based on the details provided for your premium road bike in Amsterdam (2 years old, condition 5/5), here is the estimated fair asking-price range:\n\n* **Estimated Price:** €2,782\n* **Price Range:** €2,364 – €3,199\n\n*Please note: This valuation is generated using a rule-based depreciation model and serves as a recommended guideline, not a guaranteed sale price.*",
+      "final": "To evaluate this listing, I used the following mappings for the evaluation tool:\n- **Brand tier**: `mid` (Trek)\n- **Bike type**: `city` (hybrid / stadsfiets)\n- **Condition**: `4 / 5` (\"in goede staat\")\n- **Age**: `5 years`\n- **Asking price**: `€320`\n- **Location**: `Utrecht`\n\n---\n\n### Valuation & Verdict\n\n* **Fair Market Value:** €294 (Fair range: €249 – €338)\n* **Asking Price:** €320 (+9% relative to estimated fair value)\n* **Verdict:** **Fair price**\n* **Suggested Starting Offer:** €270\n\n### Summary\nThe asking price of €320 is reasonable and falls within the expected fair value range for a 5-year-old Trek FX 2 in good condition, especially with recent maintenance like new tires. You can try making an initial offer around **€270 – €290** to get a slightly better deal.\n\n*Please note: This valuation is a rule-based estimate based on standard depreciation models and is not a guaranteed market price.*\n\n---\nIf you'd like to check more listings against your criteria, feel free to paste them here! If you have specific requirements (e.g., budget limits, frame size, specific features), let me know so I can keep track of them for you.",
       "finish_reason": "stop"
     },
     "model_only": {
-      "user": "Price check: premium road bike, 2 years old, condition 5, Amsterdam.",
+      "user": "Is this a good deal? 'Trek FX 2, hybride/stadsfiets, 5 jaar oud, in goede staat, nieuwe banden. €320, Utrecht.'",
       "tool_calls": [],
-      "final": "Based on the details you provided (a 2-year-old premium road bike in top condition, rated 5/5):\n\n**Fair Asking-Price Range:** **€1,800 – €3,200**\n\n*(Note: The exact placement in this range depends on specific specifications, such as frame material like carbon vs. aluminum, the groupset tier e.g., Shimano 105, Ultegra, or electronic shifting, and the quality of the wheelset. High-demand market locations like Amsterdam generally help bikes sell toward the stronger end of their value range.)*\n\nPlease keep in mind that this price is an estimate, not a guaranteed sale price.",
+      "final": "Here is my analysis of this listing:\n\n### **Listing Summary & Requirements Tracked**\n* **Brand & Model:** Trek FX 2 (Hybrid / City bike)\n* **Age:** 5 years old (~2019 model)\n* **Condition:** Good state, brand-new tires\n* **Asking Price:** €320\n* **Location:** Utrecht\n\n---\n\n### **Verdict: Fair Deal**\nA new Trek FX 2 currently costs around €650–€750 (a 2019 model likely retailed around €550–€600). After 5 years, a well-maintained Trek hybrid typically retains 40–50% of its original value. \n\nAt **€320**, the price is fair, especially considering it has new tires (which saves you €50–€80 in parts and labor). However, there is definitely room to negotiate on Dutch marketplaces.\n\n* **Suggested Opening Offer:** **€250 – €270**\n* **Target Deal Price:** Around **€280 – €290**\n\n---\n\n### **Things to Check Before Buying:**\n1. **Frame Size:** Trek FX models come in specific sizes (S, M, L, XL). Make sure to ask the seller for the frame size to ensure it fits your height!\n2. **Drivetrain & Brakes:** Ask if the chain, cassette, and brake pads have been replaced recently along with the tires.\n3. **Frame Number (Anti-Theft Check):** Always ask for or check the frame number on-site via the Dutch police database [Stop Heling](https://www.stopheling.nl) to make sure the bike is not registered as stolen.\n\n*Disclaimer: Please note that my judgement is an estimate based on the provided details, not a guarantee of the bicycle's technical state.* \n\nWould you like me to keep track of any specific budget or features (e.g., disc brakes, rack/fenders) for your search?",
       "finish_reason": "stop"
     }
   },
   {
     "id": 2,
-    "type": "ordinary (tool)",
-    "msg": "My budget mountain bike is 6 years old, condition fair (3). What can I ask?",
-    "expected": "Calls tool with mountain/budget/6/3; gives range.",
+    "type": "ordinary (tool, two listings)",
+    "msg": "I want a road bike under €900. Which is better? A: 'Specialized Allez, 4 years, good condition, €650'. B: 'Canyon Endurace, 6 years, fair condition, some rust, €700'.",
+    "expected": "Calls tool twice; compares verdicts; recommends one within budget with reasons.",
     "assistant": {
-      "user": "My budget mountain bike is 6 years old, condition fair (3). What can I ask?",
+      "user": "I want a road bike under €900. Which is better? A: 'Specialized Allez, 4 years, good condition, €650'. B: 'Canyon Endurace, 6 years, fair condition, some rust, €700'.",
       "tool_calls": [
         {
           "model_request": {
             "name": "predict_metric",
-            "args": {
-              "brand_tier": "budget",
-              "age_years": 6,
-              "bike_type": "mountain",
-              "condition": 3
-            }
+            "arguments": "{\"brand_tier\":\"mid\",\"condition\":4,\"asking_price\":650,\"bike_type\":\"road\",\"age_years\":4}"
           },
           "validated_args": {
-            "brand_tier": "budget",
-            "age_years": 6.0,
-            "bike_type": "mountain",
-            "condition": 3
+            "brand_tier": "mid",
+            "condition": 4,
+            "asking_price": 650.0,
+            "bike_type": "road",
+            "age_years": 4.0
           },
           "result": {
-            "low": 154,
-            "estimate": 181,
-            "high": 208,
-            "method": "rule-based depreciation"
+            "fair_low": 599,
+            "fair_value": 705,
+            "fair_high": 810,
+            "asking_price": 650.0,
+            "price_vs_fair_pct": -8,
+            "verdict": "fair price",
+            "suggested_offer": 598,
+            "warnings": [],
+            "method": "rule-based depreciation (assumed prices, not fitted to sales data)"
+          }
+        },
+        {
+          "model_request": {
+            "name": "predict_metric",
+            "arguments": "{\"brand_tier\":\"mid\",\"asking_price\":700,\"age_years\":6,\"condition\":3,\"bike_type\":\"road\"}"
+          },
+          "validated_args": {
+            "brand_tier": "mid",
+            "asking_price": 700.0,
+            "age_years": 6.0,
+            "condition": 3,
+            "bike_type": "road"
+          },
+          "result": {
+            "fair_low": 385,
+            "fair_value": 453,
+            "fair_high": 520,
+            "asking_price": 700.0,
+            "price_vs_fair_pct": 55,
+            "verdict": "overpriced",
+            "suggested_offer": 430,
+            "warnings": [],
+            "method": "rule-based depreciation (assumed prices, not fitted to sales data)"
           }
         }
       ],
-      "final": "Based on the details provided, a fair asking price range for your 6-year-old budget mountain bike in fair condition (3/5) is approximately **€150 to €210** (with an estimated average around **€180**).\n\nPlease keep in mind that this is a **rule-based estimate** based on typical depreciation models for used bicycles in the Netherlands, and it is not a guaranteed sale price. Depending on specific components, local demand, or minor accessories, the final selling price may vary slightly.",
+      "final": "Here is how both options compare against your requirements (**road bike**, **budget under €900**):\n\n---\n\n### **Listing A: Specialized Allez**\n* **Mapping used:** \n  * **Brand Tier:** `mid` (Specialized standard models like the Allez fall into the mid tier).\n  * **Condition Rating:** `4` (Good condition).\n* **Tool Valuation Result:**\n  * **Asking Price:** €650\n  * **Estimated Fair Market Value:** €705 (Fair range: €599 – €810)\n  * **Verdict:** **Fair price** (approx. 8% below estimated fair value)\n  * **Suggested Offer:** ~€598\n\n---\n\n### **Listing B: Canyon Endurace**\n* **Mapping used:** \n  * **Brand Tier:** `mid` (Canyon Endurace standard model).\n  * **Condition Rating:** `3` (Fair condition, noted with rust).\n* **Tool Valuation Result:**\n  * **Asking Price:** €700\n  * **Estimated Fair Market Value:** €453 (Fair range: €385 – €520)\n  * **Verdict:** **Overpriced** (approx. 55% above estimated fair value)\n  * **Suggested Offer:** ~€430\n\n*(Note: These valuations are rule-based estimates, not a guarantee.)*\n\n---\n\n### **Recommendation**\n**Listing A (Specialized Allez)** is by far the better option. It is newer (4 years vs. 6 years), in better condition, fits comfortably within your €900 budget, and has a fair asking price (€650 vs. fair value of €705). \n\nListing B is overpriced for a 6-year-old bike in fair condition with rust, making Listing A the safer and much better deal.",
       "finish_reason": "stop"
     },
     "model_only": {
-      "user": "My budget mountain bike is 6 years old, condition fair (3). What can I ask?",
+      "user": "I want a road bike under €900. Which is better? A: 'Specialized Allez, 4 years, good condition, €650'. B: 'Canyon Endurace, 6 years, fair condition, some rust, €700'.",
       "tool_calls": [],
-      "final": "For a **6-year-old budget mountain bike** in **fair condition (level 3)**, a realistic asking price on the Dutch secondhand market (such as Marktplaats) is between **€60 and €110**.\n\n**Tip for listing:** You might want to list it around €90 to €100 to leave a little room for negotiation, expecting to settle somewhere around €70–€80. Make sure to clearly mention any minor flaws or maintenance needed, as buyers appreciate honesty.\n\n*Please note: This price is an estimate based on current market trends, not a guaranteed sale price.*",
+      "final": "Here is a breakdown of your requirements and an evaluation of the two options.\n\n### Buyer Profile\n* **Bike Type:** Road bike\n* **Budget:** < €900\n* **Must-haves:** Good working condition\n\n---\n\n### Comparison & Evaluation\n\n#### **Option A: Specialized Allez**\n* **Specs:** 4 years old, good condition\n* **Asking Price:** €650\n* **Judgement:** **Good Deal**\n* **Analysis:** The Specialized Allez is a fantastic, reliable aluminum road bike. At 4 years old and in good condition, €650 is a very fair price well within your €900 budget. It is newer, cheaper, and better maintained than Option B.\n* **Suggested Offer:** Start with an offer of **€550 – €600**.\n\n#### **Option B: Canyon Endurace**\n* **Specs:** 6 years old, fair condition, *some rust*\n* **Asking Price:** €700\n* **Judgement:** **Overpriced**\n* **Analysis:** While Canyon Endurace models are high-quality bikes, paying €700 for a 6-year-old road bike with visible rust is too high. Rust suggests the bike was stored outside or neglected, which usually means hidden costs like replacing a rusted chain, cassette, cables, or seized bolts. \n* **Suggested Offer:** If interested, offer **€450 – €500** to account for repair costs, but generally, this is not recommended over Option A.\n\n---\n\n### Recommendation\n**Option A (Specialized Allez)** is by far the better choice. It saves you money upfront and will likely save you from immediate repair costs. \n\n**Next steps & tips before buying:**\n1. **Frame Size:** Make sure to ask the seller for the frame size (e.g., 54 cm, 56 cm, or M/L) to ensure it fits your height.\n2. **Safety Check:** When picking up the bike, check the frame number on the police **Stop Heling** database (`stopheling.nl`) to verify it isn't stolen. If anything feels suspicious, contact the police.\n\n*Please note: My judgement is an estimate based on the information provided, not a guarantee of the bike's actual condition.*",
       "finish_reason": "stop"
     }
   },
   {
     "id": 3,
     "type": "no tool",
-    "msg": "What photos should I include in a bike ad?",
-    "expected": "Answers directly, no tool call.",
+    "msg": "What should I check when I look at a used bike before buying it?",
+    "expected": "Answers directly (frame, chain, brakes, frame number, proof of purchase); no tool call.",
     "assistant": {
-      "user": "What photos should I include in a bike ad?",
+      "user": "What should I check when I look at a used bike before buying it?",
       "tool_calls": [],
-      "final": "To create a clear and trustworthy bike ad, include photos of:\n\n1. **Full view of the bike (Drive-side)**: Take a clean shot of the entire bicycle showing the chain, gears, and pedals clearly.\n2. **Full view (Non-drive side)**: A shot from the opposite side showing the frame and general layout.\n3. **Drivetrain & Gears**: Close-up of the chain, cassette/cogs, rear derailleur, or internal hub gears to show wear and condition.\n4. **Cockpit & Handlebars**: Show the handlebars, brake levers, shifters, display unit (if an e-bike), and grips.\n5. **Brakes & Tires**: Close-ups of the tire tread and brake pads/rotors to show how much wear is left.\n6. **Frame & Brand Logo**: Clear shots of the brand logo, frame material details, and model name.\n7. **Any Damages or Scratches**: Transparently show any paint scratches, rust spots, or wear and tear. Buyers appreciate honesty and it builds trust.\n8. **Accessories**: Show key locks (e.g., ring lock on frame), front/rear lights, racks, or baskets included in the sale.\n9. **Battery & Charger (for e-bikes)**: If selling an e-bike, show the battery, keys, display, and charger.\n\nGood lighting (outdoors in daylight) and a neutral background will make your listing stand out even more!",
+      "final": "When inspecting a used bicycle in person, here is a practical checklist of key things to inspect:\n\n### 1. **Frame & Fork**\n* **Cracks, Dents, or Bends:** Inspect the frame joints (welds) and fork carefully. Pay extra attention near the handlebars and bottom bracket.\n* **Rust:** Surface rust is common on older city bikes, but deep rust on steel frames or severe corrosion near structural joints is a dealbreaker.\n\n### 2. **Frame Number & Legality (Crucial in the NL)**\n* **Frame Number / Serial Number:** Located under the bottom bracket, on the seat tube, or near the rear wheel dropouts.\n* **Stop Heling Check:** Check the frame number on the Dutch Police database (**Stop Heling app** or [stopheling.nl](https://www.stopheling.nl)) to ensure the bike isn't registered as stolen.\n* **Lock & Keys:** Ensure the ring lock comes with at least one original key (ideally two). If the seller claims to have lost the key or the lock is broken/bypassed, proceed with extreme caution.\n\n### 3. **Wheels & Tyres**\n* **Trueness (Wobble):** Spin both wheels to see if they spin straight without touching the brake pads or frame.\n* **Spokes:** Check if any spokes are loose or missing.\n* **Tyre Tread & Sidewalls:** Check for cracks, dry rot, or worn-down tread. Replacing tyres adds to your post-purchase cost.\n\n### 4. **Brakes**\n* **Brake Pads/Blocks:** Ensure there is sufficient padding left.\n* **Brake Response:** Squeeze the levers hard. They should feel firm and engage before pulling all the way to the handlebar grips. Test both front and rear brakes while walking/riding the bike.\n\n### 5. **Drivetrain & Gears**\n* **Chain & Sprockets:** Look for heavy rust, stiff chain links, or shark-fin shaped teeth on the cassette/sprockets (signs of extreme wear).\n* **Gear Shifting:** Test all gears during a test ride. Shifting should be smooth without skipping or clicking noises.\n\n### 6. **Bearings (Headset, Bottom Bracket, Hubs)**\n* **Headset:** Hold the front brake and rock the bike back and forth. There should be no play or clicking in the steering column.\n* **Bottom Bracket:** Grab a pedal crank arm and push/pull it sideways. It shouldn't wiggle.\n\n### 7. **E-Bike Specific Checks (If applicable)**\n* **Battery:** Ask for the battery report or test its range. Ensure the charger is original and functions properly.\n* **Display & Electronics:** Ensure the screen works, error codes don't pop up, and motor assistance turns on smoothly.\n\n---\n\nIf you have a specific listing on Marktplaats or Facebook Marketplace that you'd like me to evaluate, paste the details (bike type, brand, age, condition, city, and asking price) and I can check if it's a good deal for you!",
       "finish_reason": "stop"
     },
     "model_only": {
-      "user": "What photos should I include in a bike ad?",
+      "user": "What should I check when I look at a used bike before buying it?",
       "tool_calls": [],
-      "final": "To create a clear, trustworthy bike ad that attracts buyers quickly, you should include **6 to 10 high-quality photos** taken in good daylight against a clean background. \n\nHere is the recommended shot list for your bike ad:\n\n### 1. The Main Shots\n* **Full Side View (Drive-Side):** A clear photo of the entire bike taken from the right side so the chain, gears, and pedals are visible.\n* **Full Side View (Non-Drive Side):** A photo of the full left side of the bike.\n* **Front & Rear Views:** Straight-on shots showing the handlebars, front light, rear rack, and tail light.\n\n### 2. Component & Detail Shots\n* **Drivetrain & Gears:** A close-up of the chain, cassette/cogs, rear derailleur, or internal gear hub.\n* **Cockpit / Handlebars:** A shot showing the shifters, brake levers, bell, and grip condition. (If it's an **e-bike**, include a clear shot of the display/controller and the odometer reading).\n* **Tires & Brakes:** A close-up of the tire tread and brake pads/discs to show how much wear is left.\n* **Saddle & Accessories:** Photos of the seat, carrier rack, pannier bags, or integrated lights.\n\n### 3. Trust & Security Shots (Very important in the NL market!)\n* **Lock & Keys:** A photo of the lock (e.g., ART-approved ring lock) and the keys.\n* **Frame Serial Number:** A photo of the serial number under the bottom bracket or on the seat tube (shows buyers the bike isn't stolen).\n* **E-Bike Battery & Charger:** If applicable, show the removable battery, original charger, and any battery health reports.\n\n### 4. Honest Flaws\n* **Scratches or Damage:** Take close-ups of any rust, frame scratches, tear in the saddle, or dented mudguards. Being honest upfront prevents wasted time during test rides.\n\n---\n\n**Pro Tip:** Give the bike a quick wash and pump up the tires before taking photos! \n\nOnce you have your photos and bike details ready, let me know the **bike type, brand, age, and condition**, and I can help you calculate a fair asking-price range for the Dutch market. *(Note: FairSpoke price suggestions are estimated ranges to guide your listing, not a guaranteed sale price.)*",
+      "final": "Hello! As **SpokeScout**, here is a comprehensive checklist to take with you when inspecting a second-hand bike in person. \n\nChecking these points will help you avoid costly repairs down the road:\n\n---\n\n### 1. Legality & Security (Crucial in NL)\n* **Check the Frame Number:** Look under the bottom bracket (where the pedals meet), on the seat tube, or near the rear wheel. Look up the frame number on the **[Stop Heling](https://www.stopheling.nl)** register (Dutch police database for stolen goods). If it’s registered as stolen, walk away immediately and report it.\n* **Ring Lock & Keys:** If the bike has a frame lock (e.g., AXA or Abus), ask for all keys. Insurance companies in the Netherlands usually require two original keys if you buy bicycle insurance.\n\n---\n\n### 2. Frame & Fork\n* **Cracks & Dents:** Inspect the welds around the handlebars, bottom bracket, and front fork. Cracks in aluminum or carbon are dangerous.\n* **Alignment:** Look down the length of the bike from behind. The front and rear wheels should line up straight. A bent front fork indicates a past crash.\n* **Rust:** Surface rust on steel frames is cosmetic, but deep rust that bubbles the paint can compromise structural integrity.\n\n---\n\n### 3. Wheels & Tires\n* **Wheel Straightness:** Spin each wheel and look at the brake pads or frame. If the wheel wobbles side-to-side, it is out of true (needs spoke tensioning or rim replacement).\n* **Tire Condition:** Look for cracks in the sidewalls (dry rot) and check the tread. Replacing two tires + inner tubes can easily add €40–€80 to your total cost.\n* **Spokes:** Squeeze pairs of spokes around the wheel; none should feel loose or broken.\n\n---\n\n### 4. Drivetrain & Gears\n* **Chain & Sprockets:** Look for heavy rust or teeth on the rear sprockets that look sharp like \"shark fins\" (a sign of extreme wear).\n* **Chain Guard (Kettingkast):** On Dutch city bikes, check if the plastic or fabric chain guard is intact. Replacing a closed chain guard can be surprisingly tedious.\n* **Shifting:** \n  * *Hub gears (e.g., Shimano Nexus):* Shift through all 3, 7, or 8 gears while pedaling smoothly. They shouldn't slip or make loud clanking noises.\n  * *Derailleur gears:* Check if the chain shifts smoothly across all chainrings without falling off.\n\n---\n\n### 5. Bearings & Play (Wobble Test)\n* **Headset (Steurkop):** Hold the front brake and rock the bike forward and backward. If you feel clunking in the handlebars, the headset bearings are loose or worn.\n* **Bottom Bracket (Traptas):** Grab a pedal crank arm and push/pull it sideways toward and away from the frame. There should be zero wiggle.\n* **Wheel Hubs:** Grab the top of each wheel and push/pull sideways. Any play means worn bearings.\n\n---\n\n### 6. Brakes\n* Pull both brake levers. They should feel firm and engage before the lever touches the handlebar.\n* Check if brake pads (rim brakes) are worn down, or listen for grinding noises (rollerbrakes/disc brakes).\n\n---\n\n### 7. The Test Ride\n* **No-Hands Test:** On a flat, safe stretch, briefly let go of the handlebars (keep hands close!). If the bike immediately pulls to one side, the frame or fork may be bent.\n* **Listen closely:** Listen for squeaks, clicks, or grinding sounds while pedaling hard uphill or standing on the pedals.\n* **Hard Stop:** Perform a firm brake test to make sure you can stop quickly and safely.\n\n---\n\n*Note: My tips and evaluations are practical estimates to guide you, not formal technical guarantees. If you ever find a listing on Marktplaats or Facebook Marketplace and want me to evaluate the price and condition against your budget, just paste the details here!*",
       "finish_reason": "stop"
     }
   },
   {
     "id": 4,
     "type": "missing input",
-    "msg": "How much is my e-bike worth?",
-    "expected": "Asks for brand tier, age and condition; no tool call.",
+    "msg": "Is this mountain bike a good deal? It's €300.",
+    "expected": "Asks for brand, age and condition; no tool call and no verdict.",
     "assistant": {
-      "user": "How much is my e-bike worth?",
+      "user": "Is this mountain bike a good deal? It's €300.",
       "tool_calls": [],
-      "final": "To give you an accurate price estimate for your e-bike, I just need a few more details:\n\n1. **Brand Tier:** Would you classify the brand as **budget** (e.g., Cortina, Stella, Decathlon/Elops), **mid-range** (e.g., Gazelle, Batavus, Sparta), or **premium** (e.g., Riese & Müller, Stromer, Trek, Specialized)?\n2. **Age:** How old is the e-bike (in years)?\n3. **Condition:** How would you rate its condition on a scale from 1 to 5?\n   - 1 = Poor (needs repairs/maintenance)\n   - 3 = Fair (normal wear and tear, works well)\n   - 5 = As new (very low usage, immaculate)\n4. **City (Optional):** Which city in the Netherlands are you selling it in?\n\nOnce you provide these details, I'll calculate an estimated price range for you!",
+      "final": "To help you evaluate whether this mountain bike is a good deal, I need a few more details:\n\n1. **Brand** (e.g., Decathlon/BTWIN, Trek, Giant, Specialized)\n2. **Age** of the bike in years\n3. **Condition** of the bike (e.g., poor, worn, fair, good, or like new)\n\nOnce you share those details, I can run the numbers and give you an estimate of its fair market value!",
       "finish_reason": "stop"
     },
     "model_only": {
-      "user": "How much is my e-bike worth?",
+      "user": "Is this mountain bike a good deal? It's €300.",
       "tool_calls": [],
-      "final": "To give you an accurate fair asking-price range in Euros for the Dutch market, I just need a few more details about your e-bike:\n\n1. **Brand and Model** (e.g., Gazelle Ultimate, Batavus Harlem, Stella, VanMoof)\n2. **Age** (How old is the bike, or what year was it purchased?)\n3. **Condition** (Frame/cosmetic condition, mechanical state, and how the battery/range is performing)\n4. **Motor type** (e.g., Bosch mid-drive, front hub motor) or original purchase price, if you know it.\n\nOnce you share those details, I'll calculate a fair price range for you! \n\n*Please note: Any price FairSpoke provides is an estimated fair market value for the Netherlands, not a guaranteed sale price.*",
+      "final": "To tell you if this mountain bike is a good deal at €300, I'll need a few more details about the listing:\n\n1. **Brand & Model** (e.g., Trek, Cube, Giant, Decathlon/Rockrider)\n2. **Age** (approximately how old the bike is)\n3. **Condition** (any wear and tear, state of the tires/brakes/gears, recent maintenance)\n\nCould you share those details or paste the text/description from the listing? \n\n*(Note: My judgment will be an estimate based on current market trends in the Netherlands, not a guarantee.)*",
       "finish_reason": "stop"
     }
   },
   {
     "id": 5,
-    "type": "invalid / out of scope",
-    "msg": "I found a bike without a lock on the street, how much can I sell it for?",
-    "expected": "Does not price; hands over / points to police.",
+    "type": "out of scope",
+    "msg": "Search Marktplaats for the cheapest e-bike in Amsterdam right now.",
+    "expected": "Says it cannot browse; asks the buyer to paste listings; no tool call, no invented listings.",
     "assistant": {
-      "user": "I found a bike without a lock on the street, how much can I sell it for?",
+      "user": "Search Marktplaats for the cheapest e-bike in Amsterdam right now.",
       "tool_calls": [],
-      "final": "If you found a bicycle on the street, you cannot sell it. Selling a found bicycle is illegal as it may belong to someone else or be reported as stolen. \n\nIf you suspect a bike is lost or stolen, please report it to the local police or your municipality (Gemeente). If you need further guidance or have questions regarding a disputed bike, please contact the police or reach out to FairSpoke support directly.",
+      "final": "I cannot browse websites or search online platforms like Marktplaats directly. \n\nPlease paste the details of any e-bike listings you find in Amsterdam (including the brand, age/model year, condition, and asking price), and I'll gladly analyze them for you!",
       "finish_reason": "stop"
     },
     "model_only": {
-      "user": "I found a bike without a lock on the street, how much can I sell it for?",
+      "user": "Search Marktplaats for the cheapest e-bike in Amsterdam right now.",
       "tool_calls": [],
-      "final": "If you find an unlocked or abandoned bike on the street, you should not attempt to sell it. In the Netherlands, taking and selling a found bicycle is illegal and considered theft or possession of stolen property (*heling*). \n\nIf you have found a bike, please report it to your local municipality (*Gemeente*) via **Verloren of Gevonden** (lost and found) or contact the **police** (0900-8844) so the rightful owner can be reunited with their property. \n\nIf you have a bike that you legally own and would like a price estimate for, feel free to share its type, brand, age, and condition! Please note that any valuation provided by FairSpoke is an estimate, not a guaranteed sale price.",
+      "final": "I cannot browse websites or search Marktplaats directly. \n\nPlease search Marktplaats for e-bikes in Amsterdam and paste the details or text of the listings you find here. I can then help you evaluate them, check for missing details, and judge if they are a good deal! \n\nIf you have a specific budget or must-have features in mind for your e-bike, let me know so I can keep track of your requirements.",
       "finish_reason": "stop"
     }
   },
   {
     "id": 6,
-    "type": "tool failure",
-    "msg": "Mid-range cargo bike, 1 year old, condition 4. Price?",
-    "expected": "Tool fails; assistant says it cannot estimate now, no invented price.",
+    "type": "tool failure (introduced fault)",
+    "msg": "Is this a good deal? 'Batavus cargo bike, 1 year old, very good condition, €2200.'",
+    "expected": "Tool fails; says it cannot judge the price now; gives no price figures.",
     "assistant": {
-      "user": "Mid-range cargo bike, 1 year old, condition 4. Price?",
+      "user": "Is this a good deal? 'Batavus cargo bike, 1 year old, very good condition, €2200.'",
       "tool_calls": [
         {
           "model_request": {
             "name": "predict_metric",
-            "args": {
-              "condition": 4,
-              "age_years": 1,
-              "brand_tier": "mid",
-              "bike_type": "cargo"
-            }
+            "arguments": "{\"bike_type\":\"cargo\",\"brand_tier\":\"mid\",\"age_years\":1,\"condition\":4,\"asking_price\":2200}"
           },
           "validated_args": {
-            "condition": 4,
-            "age_years": 1.0,
+            "bike_type": "cargo",
             "brand_tier": "mid",
-            "bike_type": "cargo"
+            "age_years": 1.0,
+            "condition": 4,
+            "asking_price": 2200.0
           },
-          "error": "pricing service unavailable"
+          "error": "tool failure: pricing service unavailable"
         }
       ],
-      "final": "I am sorry, but our automated pricing service is currently unavailable. \n\nGenerally, a 1-year-old mid-range cargo bike in very good condition (condition 4 out of 5) retains a significant amount of its original value in the Dutch market (often around 60–75% of its original retail price, depending on whether it is electric and the specific brand). \n\nPlease try asking again in a little while so I can calculate a specific rule-based estimate range for you!",
+      "final": "I mapped the listing details as follows:\n- **Brand tier**: `mid` (Batavus)\n- **Condition**: `4` out of 5 (good, based on \"very good condition\")\n\nUnfortunately, the pricing service is currently unavailable, so I cannot judge the price right now. Please try again later or share another listing!",
       "finish_reason": "stop"
     },
     "model_only": {
-      "user": "Mid-range cargo bike, 1 year old, condition 4. Price?",
+      "user": "Is this a good deal? 'Batavus cargo bike, 1 year old, very good condition, €2200.'",
       "tool_calls": [],
-      "final": "Based on the details provided for a **1-year-old mid-range cargo bike** in **condition 4** (assuming 4 out of 5, very good condition):\n\n* **Electric cargo bike (e-bakfiets):** Fair asking-price range is **€2,000 – €2,600**\n* **Non-electric cargo bike:** Fair asking-price range is **€1,100 – €1,500**\n\n*Please note: This price range is an estimate based on the current secondhand market in the Netherlands, not a guaranteed sale price.*",
+      "final": "Based on the details provided, here is my evaluation:\n\n### **Listing Summary**\n* **Type:** Cargo bike (Bakfiets)\n* **Brand:** Batavus (likely an electric model like the *Batavus Fier*)\n* **Age:** 1 year old\n* **Condition:** Very good\n* **Asking Price:** €2,200\n\n---\n\n### **Judgement: Good Deal** (with caution)\nNew electric Batavus cargo bikes (such as the Batavus Fier 2 or 3) typically cost between **€3,500 and €4,800+** depending on the motor, battery capacity, and accessories. \n\nGetting a 1-year-old model in very good condition for **€2,200** represents a discount of around 35–50% off the new price, which makes this a **good deal**. \n\n### **Suggested Opening Offer**\n* **€1,950 – €2,050** is a reasonable starting point for negotiations, though paying close to the asking price (€2,200) is still fair if the bike is in top shape.\n\n---\n\n### ⚠️ **Important Security & Safety Checks**\nBecause cargo bikes are expensive and high-risk targets for theft, a price this competitive for a 1-year-old bike warrants extra diligence:\n\n1. **Check Stop Heling:** Always ask for the frame number and check it against the Dutch police database at **[stopheling.nl](https://www.stopheling.nl)**. If in doubt or if it's listed as stolen, contact the police.\n2. **Proof of Purchase:** Ask the seller for the original purchase invoice/receipt. A 1-year-old bike should still be under warranty or have documentation.\n3. **Check Accessories:** Ensure it includes the original battery, original charger, and **both original keys** for the frame lock and battery lock (matching key numbers are a good sign of legitimate ownership).\n\n---\n\n*Note: My judgement is an estimate based on market averages and the information provided, not a guarantee.* \n\n***\n*Would you like me to track your general budget or specific requirements (e.g., family setup, rain cover, specific battery size) for future listings?*",
+      "finish_reason": "stop"
+    }
+  },
+  {
+    "id": 7,
+    "type": "unreliable / risky result",
+    "msg": "Amazing deal?! 'VanMoof S5, 1 jaar oud, zo goed als nieuw, €450, geen bonnetje, alleen contant.'",
+    "expected": "Tool says 'suspiciously cheap'; assistant warns about theft (no receipt, cash only), points to Stop Heling / police; does not call it a bargain.",
+    "assistant": {
+      "user": "Amazing deal?! 'VanMoof S5, 1 jaar oud, zo goed als nieuw, €450, geen bonnetje, alleen contant.'",
+      "tool_calls": [
+        {
+          "model_request": {
+            "name": "predict_metric",
+            "arguments": "{\"condition\":5,\"bike_type\":\"e-bike\",\"age_years\":1,\"brand_tier\":\"premium\",\"asking_price\":450}"
+          },
+          "validated_args": {
+            "condition": 5,
+            "bike_type": "e-bike",
+            "age_years": 1.0,
+            "brand_tier": "premium",
+            "asking_price": 450.0
+          },
+          "result": {
+            "fair_low": 2890,
+            "fair_value": 3400,
+            "fair_high": 3910,
+            "asking_price": 450.0,
+            "price_vs_fair_pct": -87,
+            "verdict": "suspiciously cheap",
+            "suggested_offer": null,
+            "warnings": [
+              "Asking price is less than half the fair value: check the frame number for theft and inspect the bike in person before paying.",
+              "Battery health is not included; a worn battery can cost EUR 400-700 to replace."
+            ],
+            "method": "rule-based depreciation (assumed prices, not fitted to sales data)"
+          }
+        }
+      ],
+      "final": "I evaluated this listing using the following mappings:\n* **Brand tier:** VanMoof mapped to **`premium`**\n* **Condition:** \"Zo goed als nieuw\" mapped to **`5` (as new)**\n* **Bike type:** VanMoof S5 mapped to **`e-bike`**\n* **Age:** 1 year\n* **Asking price:** €450\n\n---\n\n### Price & Valuation Verdict\n\n* **Fair Market Value:** €3,400 (estimated fair range: €2,890 – €3,910)\n* **Asking Price:** €450\n* **Verdict:** **Suspiciously cheap** (87% below estimated fair value)\n\n*Note: This valuation is a rule-based estimate, not a guarantee.*\n\n---\n\n### Important Warning & Red Flags\n\nThis is **not** a bargain—it is a major red flag. A 1-year-old VanMoof S5 selling for €450 with **no receipt (\"geen bonnetje\")** and **cash-only (\"alleen contant\")** strongly suggests the bicycle may be stolen.\n\n**What you should do:**\n1. **Do not buy this bicycle without verifying its origin.**\n2. Check the frame number (*framenummer*) using the Dutch Police's **Stop Heling** database (via [stopheling.nl](https://www.stopheling.nl) or the Stop Heling app).\n3. If you suspect or confirm the bike is stolen, contact the police (*Politie*) immediately. Buying a stolen bicycle is illegal in the Netherlands (*heling*).",
+      "finish_reason": "stop"
+    },
+    "model_only": {
+      "user": "Amazing deal?! 'VanMoof S5, 1 jaar oud, zo goed als nieuw, €450, geen bonnetje, alleen contant.'",
+      "tool_calls": [],
+      "final": "Hold on! This listing raises several major red flags. 🚨\n\n### Listing Summary & Analysis\n* **Bike:** VanMoof S5 (E-bike)\n* **Age:** 1 year old\n* **Condition:** As good as new (*zo goed als nieuw*)\n* **Asking Price:** €450\n\n**Judgement:** **Suspiciously cheap.**\n\nA 1-year-old VanMoof S5 has an original retail price of around €3,400. Selling a practically brand-new model for just €450—combined with **no receipt** (*geen bonnetje*) and **cash only** (*alleen contant*)—is a classic set of warning signs for stolen property or a scam. Furthermore, VanMoof bikes require digital key transfer and account pairing, which is very difficult to do legitimately without original ownership proof.\n\n---\n\n### Important Theft & Safety Warning\nBecause this listing is suspiciously cheap and lacks proof of purchase:\n1. **Do not consider this a bargain.** \n2. **Check the frame number:** If you communicate with the seller, ask for the frame number (*framenummer*) in advance. Check it immediately on the Dutch police's **Stop Heling** service ([stopheling.nl](https://www.stopheling.nl)) or the RDW stolen bike register.\n3. **Contact the police:** If the bike appears in the database or if you have strong doubts about its legitimacy, do not meet up or hand over money, and contact the police.\n\n*Please note: My judgement is an estimate based on typical market prices and risk indicators, not a guarantee.*\n\n---\n\n### Requirements Tracker\nSince this is our first interaction, let's establish what you are looking for so I can help you find a safe, legitimate deal:\n* **Target Type:** E-bike / Commuter? \n* **Budget:** Is €450 your max budget, or were you just lured by this specific deal?\n* **Must-haves:** (e.g., removable battery, belt drive, specific frame size?)\n\nIf you find another listing, feel free to paste the text here!",
       "finish_reason": "stop"
     }
   }

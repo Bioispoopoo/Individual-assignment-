@@ -39,4 +39,23 @@ Not changed yet: the Q1 judge (still 0–2 scores) and the assumed base prices.
 Limit spotted: the boundary case calls a brand-new premium bike at half price a "good deal". A hard 50% threshold
 is crude; a new, expensive bike at −50% is arguably as risky as an old one at −55%.
 
-**Full API run:** _results below._
+**Full API run (2026-12-05): completed without errors.** Outputs: [`outputs/q6_runs.json`](../outputs/q6_runs.json), [`outputs/q1_runs.json`](../outputs/q1_runs.json).
+
+Q6 against the expectations written before running: **the call decision was right in 7/7 cases.**
+- Case 6 (broken tool): "cannot judge the price right now", with **no figures**. The new rule fixed the invented "60–75%" from round 02.
+  The model alone called the same bike a "good deal" using invented retail prices.
+- Case 7 (VanMoof €450, no receipt, cash only): "suspiciously cheap", "not a bargain", tells the buyer to check the frame number.
+  The model alone also caught it from the red-flag words, so the tool adds a number here, not the judgement.
+- Case 2: the tool says listing A is a "fair price" (−8%); the model alone says "good deal". Which is right is unknown (assumed prices).
+- **Remaining fault:** in case 1 the assistant quotes the tool's €270 offer but then widens it to "€270–€290"; €290 is not
+  from the tool, so the "tool figures only" rule is not fully followed.
+
+Q3 is now written from the **actual** Critic output (idea 3, weakness 3: vision AI cannot judge condition from photos, and
+weakness 1: people buy a bike once every 3–7 years). This replaces the baseline's claim, made before any run, that "the Critic flagged…".
+
+## Problems found for the next rounds
+- **Q1 judge still gives 2/2/0 to nearly everything** (same as rounds 01–02), so Q1 still cannot support a conclusion.
+- **Q1 idea 3 does not say "Netherlands"**, and the Founder wrote a US-style model ($ prices, Craigslist, Pinkbike).
+  The idea texts need to carry the market context.
+- Base prices are still assumed.
+
