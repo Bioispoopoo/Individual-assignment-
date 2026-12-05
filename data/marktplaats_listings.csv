@@ -1,0 +1,13 @@
+id,link,asking_price,mp_condition,listed,bike_type,brand,brand_tier,condition,age_min,age_max,include,notes
+1,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2461425634-giant-alight-2-city-heren-frost-silver-m,899,new,last month,city,Giant Alight 2 City,mid,5,0,1,yes,brand new
+2,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2472009442-ranger-men-s-city-bike-amsterdam,100,used,last month,city,Ranger,budget,3,3,20,yes,Amsterdam
+3,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2461642349-gazelle-orange-city-bike-f-28-inch-good-condition,119,used,last month,city,Gazelle Orange,mid,3,3,20,yes,
+4,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2472098897-heren-fiets-stad-school-station-cheap-student-bikes-from-80,80,as good as new,last month,city,unbranded (trader),budget,4,,,no,trader ad for several bikes 'from 80'; not one bike
+5,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-racefietsen/m2472371812-koga-miyata-roud-racer-japan-herenfiets-city-bike-tour,125,as good as new,this month,road,Koga Miyata (vintage Japan-made),mid,4,25,40,yes,vintage; age inferred from 'Japan' Koga Miyata era
+6,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2444257570-pegasus-comfort-city-bike-19-inch,150,as good as new,September,city,Pegasus Comfort,budget,4,2,15,yes,
+7,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2452195839-batavus-oxford-bicycle,150,used,October,city,Batavus Oxford,mid,3,3,20,yes,
+8,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2469100538-gazelle-city-bike-black-good-condition,250,used,October,city,Gazelle,mid,3,3,20,yes,
+9,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2468066611-giant-sport-fiets-7-versnelling,65,as good as new,November,city,Giant (7-speed),mid,4,2,20,yes,
+10,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2448916663-cayo-gazelle-herenfiets-met-versnellingen,75,used,October,city,Gazelle Cayo,mid,3,3,20,yes,
+11,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2467387349-vanmoof-smartbike-newmotion-edition-8-speed,850,as good as new,November,city,VanMoof Smartbike (non-electric; type uncertain),premium,4,8,10,yes,Smartbike era ~2016-2018; treated as non-electric city bike (uncertain)
+12,https://www.marktplaats.nl/v/fietsen-en-brommers/fietsen-heren-herenfietsen/m2461332013-gazelle-city-go-h59,999,as good as new,November,e-bike,Gazelle CityGo (electric),mid,4,0,5,yes,CityGo assumed electric
