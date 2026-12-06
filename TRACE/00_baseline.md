@@ -14,4 +14,4 @@
 
 ## First impressions (for Q7)
 
-_To fill in yourself: what looked good, what looked wrong or generic._
+Written afterwards, on 6 Dec, from memory, the initial idea was not as strong as the current one, additionally the prices within Base_prices are assumed and I don’t know where they came from
