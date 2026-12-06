@@ -57,5 +57,5 @@ The full notebook ran without errors (Q1 fresh, Q6 replayed from saved round-03 
 
 ## Limits
 n = 4 ideas × 1 run; the judge is a model (Gemma, also from Google); tagged assumptions are excluded from "unsupported" by design.
-**To do (student):** hand-check one idea's judge lists.
+**Student hand-check (idea 4, 6 Dec):** "I agree with the judge, all three caught the badge conflict"
 
